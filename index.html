@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Wedding RSVP Card</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --cream:#fff8ec;
+  --forest:#3f4a32;
+  --sage-dark:#5e6f4d;
+  --gold:#d9b66f;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 20% 10%, rgba(232,183,167,.28), transparent 30%),
+    radial-gradient(circle at 80% 25%, rgba(217,182,111,.20), transparent 32%),
+    linear-gradient(180deg, var(--cream), #f7f2df 52%, #edf1de);
+  font-family:"Cormorant Garamond", serif;
+}
+
+.rsvp-card{
+  width:100%;
+  max-width:750px;
+  padding:35px;
+  background:rgba(255,255,255,.72);
+  border:1px solid rgba(217,182,111,.28);
+  border-radius:28px;
+  backdrop-filter:blur(18px);
+  box-shadow:0 18px 50px rgba(63,74,50,.14);
+  animation:fadeUp .8s ease;
+}
+
+.rsvp-header{
+  text-align:center;
+  margin-bottom:30px;
+}
+
+.eyebrow{
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:10px;
+}
+
+.rsvp-header h2{
+  font-family:"Great Vibes", cursive;
+  font-size:64px;
+  font-weight:400;
+  color:var(--forest);
+  margin-bottom:10px;
+}
+
+.rsvp-header p{
+  color:rgba(63,74,50,.75);
+  line-height:1.8;
+  max-width:500px;
+  margin:auto;
+}
+
+form{
+  display:grid;
+  gap:18px;
+}
+
+.form-row{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:18px;
+}
+
+label{
+  display:grid;
+  gap:8px;
+  font-size:12px;
+  font-weight:500;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  color:var(--sage-dark);
+}
+
+input,
+select,
+textarea{
+  width:100%;
+  padding:15px;
+  border-radius:18px;
+  border:1px solid rgba(168,185,142,.45);
+  background:rgba(255,255,255,.8);
+  color:var(--forest);
+  font-size:16px;
+  font-family:"Cormorant Garamond", serif;
+  outline:none;
+}
+
+textarea{
+  min-height:120px;
+  resize:vertical;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+  border-color:var(--gold);
+  box-shadow:0 0 0 4px rgba(217,182,111,.15);
+}
+
+.btn{
+  height:52px;
+  border:none;
+  border-radius:999px;
+  cursor:pointer;
+  font-size:13px;
+  font-weight:600;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  font-family:"Cormorant Garamond", serif;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--gold),#f1dc9c);
+  color:#463613;
+}
+
+.btn-primary:hover{
+  transform:translateY(-2px);
+}
+
+.btn-primary:disabled{
+  opacity:.65;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.submit-message{
+  display:none;
+  padding:14px;
+  border-radius:18px;
+  background:rgba(168,185,142,.20);
+  color:var(--sage-dark);
+  text-align:center;
+}
+
+.wishes-section{
+  margin-top:34px;
+  padding-top:26px;
+  border-top:1px solid rgba(217,182,111,.28);
+}
+
+.wishes-section h3{
+  font-family:"Great Vibes", cursive;
+  font-size:42px;
+  font-weight:400;
+  color:var(--forest);
+  text-align:center;
+  margin-bottom:18px;
+}
+
+.wishes-list{
+  display:grid;
+  gap:14px;
+  max-height:320px;
+  overflow:auto;
+  padding-right:4px;
+}
+
+.wish-card{
+  padding:16px 18px;
+  border-radius:20px;
+  background:rgba(255,255,255,.58);
+  border:1px solid rgba(168,185,142,.28);
+}
+
+.wish-card strong{
+  display:block;
+  color:var(--forest);
+  font-size:18px;
+  margin-bottom:4px;
+}
+
+.wish-card p{
+  color:rgba(63,74,50,.78);
+  line-height:1.55;
+  font-size:16px;
+}
+
+.empty-wishes{
+  text-align:center;
+  color:rgba(63,74,50,.65);
+  font-style:italic;
+}
+
+#otherPaxWrap{
+  display:none;
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(25px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media(max-width:768px){
+
+  .rsvp-card{
+    padding:24px;
+  }
+
+  .form-row{
+    grid-template-columns:1fr;
+  }
+
+  .rsvp-header h2{
+    font-size:48px;
+  }
+
+  .wishes-section h3{
+    font-size:36px;
+  }
+
+}
+</style>
+</head>
+<body>
+
+<div class="rsvp-card">
+
+  <div class="rsvp-header">
+    <p class="eyebrow">RSVP</p>
+    <h2>Will You Be There?</h2>
+    <p>
+      Your presence would mean so much to us.
+      Kindly confirm your attendance before the wedding day.
+    </p>
+  </div>
+
+  <form id="rsvpForm">
+
+    <label>
+      Full Name
+      <input type="text" name="name" placeholder="Enter your name" required>
+    </label>
+
+    <div class="form-row">
+
+      <label>
+        Attendance
+        <select name="attendance" required>
+          <option value="">Select attendance</option>
+          <option value="Attending">Attending</option>
+          <option value="Not Attending">Not Attending</option>
+        </select>
+      </label>
+
+      <label>
+        Total Pax
+        <select name="pax" id="paxSelect" required>
+          <option value="">Select pax</option>
+          <option value="1">1 Pax</option>
+          <option value="2">2 Pax</option>
+          <option value="Other">Other</option>
+        </select>
+      </label>
+
+    </div>
+
+    <label id="otherPaxWrap">
+      Enter Pax
+      <input type="number" id="otherPax" min="1" placeholder="Enter total pax">
+    </label>
+
+    <label>
+      Your Wishes
+      <textarea name="wishes" placeholder="Write your wishes for the couple"></textarea>
+    </label>
+
+    <button type="submit" class="btn btn-primary" id="submitBtn">
+      Submit RSVP
+    </button>
+
+    <div class="submit-message" id="submitMessage">
+      Thank you for your RSVP.
+    </div>
+
+  </form>
+
+  <div class="wishes-section">
+    <h3>Guest Wishes</h3>
+    <div class="wishes-list" id="wishesList">
+      <p class="empty-wishes">Loading wishes...</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/*
+  STEP 1:
+  Paste your Google Apps Script Web App URL below.
+  Example:
+  const scriptURL = "https://script.google.com/macros/s/AKfycbxxxxxxx/exec";
+*/
+const scriptURL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HERE";
+
+const form = document.getElementById("rsvpForm");
+const paxSelect = document.getElementById("paxSelect");
+const otherPaxWrap = document.getElementById("otherPaxWrap");
+const otherPax = document.getElementById("otherPax");
+const submitBtn = document.getElementById("submitBtn");
+const submitMessage = document.getElementById("submitMessage");
+const wishesList = document.getElementById("wishesList");
+
+paxSelect.addEventListener("change", () => {
+  if (paxSelect.value === "Other") {
+    otherPaxWrap.style.display = "grid";
+    otherPax.required = true;
+  } else {
+    otherPaxWrap.style.display = "none";
+    otherPax.required = false;
+    otherPax.value = "";
+  }
+});
+
+form.addEventListener("submit", async function(e){
+  e.preventDefault();
+
+  if (!scriptURL || scriptURL.includes("PASTE_YOUR")) {
+    alert("Please paste your Google Apps Script Web App URL first.");
+    return;
+  }
+
+  const paxValue = paxSelect.value === "Other" ? otherPax.value : paxSelect.value;
+
+  const data = {
+    name: form.name.value.trim(),
+    attendance: form.attendance.value,
+    pax: paxValue,
+    wishes: form.wishes.value.trim()
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Submitting...";
+
+  try {
+    await fetch(scriptURL, {
+      method: "POST",
+      body: JSON.stringify(data)
+    });
+
+    submitMessage.style.display = "block";
+    submitMessage.textContent = "Thank you for your RSVP.";
+
+    form.reset();
+    otherPaxWrap.style.display = "none";
+    otherPax.required = false;
+
+    await loadWishes();
+
+    setTimeout(() => {
+      submitMessage.style.display = "none";
+    }, 5000);
+
+  } catch (error) {
+    submitMessage.style.display = "block";
+    submitMessage.textContent = "Sorry, something went wrong. Please try again.";
+  }
+
+  submitBtn.disabled = false;
+  submitBtn.textContent = "Submit RSVP";
+});
+
+async function loadWishes() {
+  if (!scriptURL || scriptURL.includes("PASTE_YOUR")) {
+    wishesList.innerHTML = '<p class="empty-wishes">Paste your Google Apps Script URL to display guest wishes.</p>';
+    return;
+  }
+
+  try {
+    const response = await fetch(scriptURL);
+    const wishes = await response.json();
+
+    const validWishes = wishes.filter(item => item.wishes && item.wishes.trim() !== "");
+
+    if (validWishes.length === 0) {
+      wishesList.innerHTML = '<p class="empty-wishes">No wishes yet. Be the first to send one.</p>';
+      return;
+    }
+
+    wishesList.innerHTML = validWishes.map(item => `
+      <div class="wish-card">
+        <strong>${escapeHTML(item.name || "Guest")}</strong>
+        <p>${escapeHTML(item.wishes)}</p>
+      </div>
+    `).join("");
+
+  } catch (error) {
+    wishesList.innerHTML = '<p class="empty-wishes">Unable to load wishes right now.</p>';
+  }
+}
+
+function escapeHTML(text) {
+  return String(text)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+loadWishes();
+</script>
+
+</body>
+</html>
